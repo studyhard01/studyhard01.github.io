@@ -1,4 +1,4 @@
-# [studyhard01.log](https://studyhard01.github.io/blog/)
+# [일단 해보는 개발 로그](https://studyhard01.github.io/blog/)
 
 공부한 내용과 버그를 해결한 과정을 기록하는 한국어 개발 블로그입니다. [공부 기록](https://studyhard01.github.io/blog/categories/#공부-기록) · [버그 수정](https://studyhard01.github.io/blog/categories/#버그-수정) · [태그](https://studyhard01.github.io/blog/tags/) · [RSS](https://studyhard01.github.io/blog/feed.xml)
 

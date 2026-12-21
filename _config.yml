@@ -9,7 +9,7 @@
 # 'bundle exec jekyll serve'. If you change this file, please restart the server process.
 
 # https://github.com/mmistakes/mm-github-pages-starter
-title: studyhard01.log
+title: "일단 해보는 개발 로그"
 description: 공부한 내용과 버그를 해결한 과정을 기록합니다.
 github_username: studyhard01
 url: https://studyhard01.github.io
