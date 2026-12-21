@@ -1,5 +1,6 @@
 ---
 title: "GitHub Actions 배포 오류와 러너의 Node.js 버전 확인"
+short_title: "Actions 러너의 Node.js 버전"
 categories: ["디버그"]
 tags: [GitHub Actions, Node.js, Linux]
 excerpt: "체크아웃 전에 배포가 중단됐다. 러너가 요구한 버전은 Node.js 24.22.1 이상이었고, 실제로 실행된 버전은 24.21.0이었다."

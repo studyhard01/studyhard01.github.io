@@ -1,0 +1,23 @@
+{% comment %}Use the theme's nav_list markup with the latest published posts in each category.{% endcomment %}
+<nav class="nav__list topic-nav" aria-label="카테고리별 글">
+  <input id="topic-toggle" type="checkbox" class="visually-hidden" aria-controls="topic-list">
+  <label for="topic-toggle">카테고리별 글</label>
+  <ul id="topic-list" class="nav__items">
+    {% for topic in site.data.navigation.topics %}
+      {% assign entries = site.categories[topic] | where_exp: "entry", "entry.hidden != true" %}
+      <li>
+        <a class="nav__sub-title" href="{{ site.category_archive.path | relative_url }}#{{ topic | slugify }}">
+          {{ topic | escape }} <span class="taxonomy__count">{{ entries | size }}편</span>
+        </a>
+        <ul>
+          {% for entry in entries limit:3 %}
+            <li>
+              <a href="{{ entry.url | relative_url }}" title="{{ entry.title | escape }}"
+                 {% if page.url == entry.url %}aria-current="page"{% endif %}>{{ entry.short_title | default: entry.title | escape }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

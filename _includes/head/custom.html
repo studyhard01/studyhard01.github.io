@@ -1,0 +1,31 @@
+<style>
+  .topic-nav .nav__sub-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: max(15px, .8rem);
+    margin: .8rem 0 .2rem;
+  }
+  .topic-nav .taxonomy__count {
+    font-size: .85em;
+    font-weight: normal;
+  }
+  .topic-nav .nav__items ul a {
+    display: block;
+    padding: .24rem 0;
+    font-size: max(14px, .73rem);
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topic-nav a:hover { text-decoration: underline; }
+  .topic-nav .nav__items [aria-current="page"] {
+    color: #16748b;
+    font-weight: bold;
+  }
+  @media (max-width: 1023px) {
+    .topic-nav input[type="checkbox"] { display: block; }
+    .topic-nav input:focus-visible + label { outline: 2px solid currentColor; }
+    .topic-nav input:not(:checked) ~ .nav__items { visibility: hidden; }
+    .topic-nav .nav__items ul a { padding-block: .55rem; }
+  }
+</style>

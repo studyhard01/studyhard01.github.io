@@ -1,6 +1,6 @@
+topics: [논문, 디버그]
+
 main:
-  - title: "연도별 글"
-    url: /blog/archive/
   - title: "카테고리"
     url: /blog/categories/
   - title: "태그"

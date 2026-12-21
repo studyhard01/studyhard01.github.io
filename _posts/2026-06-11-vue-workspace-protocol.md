@@ -1,5 +1,6 @@
 ---
 title: 'npm error Unsupported URL Type "workspace:": workspace:*'
+short_title: "npm workspace:* 오류"
 categories: ["디버그"]
 tags: [Vue, npm, Docker]
 excerpt: "Docker 빌드에서 빠진 package-lock.json과 Vue 3.5.36의 배포 오류가 겹쳐 npm install이 실패했다."

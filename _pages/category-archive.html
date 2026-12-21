@@ -3,24 +3,25 @@ title: "카테고리별 글"
 layout: archive
 permalink: /blog/categories/
 author_profile: true
-topics: [논문, 디버그]
 ---
 {% comment %}Keep the Minimal Mistakes category list in a fixed order, including empty categories.{% endcomment %}
 <ul class="taxonomy__index">
-  {% for topic in page.topics %}
+  {% for topic in site.data.navigation.topics %}
+    {% assign entries = site.categories[topic] | where_exp: "entry", "entry.hidden != true" %}
     <li>
       <a href="#{{ topic | slugify }}">
-        <strong>{{ topic }}</strong> <span class="taxonomy__count">{{ site.categories[topic] | size }}</span>
+        <strong>{{ topic }}</strong> <span class="taxonomy__count">{{ entries | size }}</span>
       </a>
     </li>
   {% endfor %}
 </ul>
 
-{% for topic in page.topics %}
+{% for topic in site.data.navigation.topics %}
+  {% assign entries = site.categories[topic] | where_exp: "entry", "entry.hidden != true" %}
   <section id="{{ topic | slugify }}" class="taxonomy__section">
     <h2 class="archive__subtitle">{{ topic }}</h2>
     <div class="entries-list">
-      {% if site.categories[topic] %}
+      {% if entries.size > 0 %}
         {% include posts-category.html taxonomy=topic type="list" %}
       {% else %}
         <p>아직 등록된 글이 없습니다.</p>
