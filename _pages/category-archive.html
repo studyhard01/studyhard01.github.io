@@ -1,0 +1,31 @@
+---
+title: "카테고리별 글"
+layout: archive
+permalink: /blog/categories/
+author_profile: true
+topics: [논문, 디버그]
+---
+{% comment %}Keep the Minimal Mistakes category list in a fixed order, including empty categories.{% endcomment %}
+<ul class="taxonomy__index">
+  {% for topic in page.topics %}
+    <li>
+      <a href="#{{ topic | slugify }}">
+        <strong>{{ topic }}</strong> <span class="taxonomy__count">{{ site.categories[topic] | size }}</span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+{% for topic in page.topics %}
+  <section id="{{ topic | slugify }}" class="taxonomy__section">
+    <h2 class="archive__subtitle">{{ topic }}</h2>
+    <div class="entries-list">
+      {% if site.categories[topic] %}
+        {% include posts-category.html taxonomy=topic type="list" %}
+      {% else %}
+        <p>아직 등록된 글이 없습니다.</p>
+      {% endif %}
+    </div>
+    <a href="#page-title" class="back-to-top">{{ site.data.ui-text[site.locale].back_to_top }} &uarr;</a>
+  </section>
+{% endfor %}

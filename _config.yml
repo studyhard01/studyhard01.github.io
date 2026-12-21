@@ -10,7 +10,7 @@
 
 # https://github.com/mmistakes/mm-github-pages-starter
 title: "일단 해보는 개발 로그"
-description: 공부한 내용과 버그를 해결한 과정을 기록합니다.
+description: 읽은 논문과 오류를 해결한 과정을 기록합니다.
 github_username: studyhard01
 url: https://studyhard01.github.io
 baseurl: ""
@@ -62,7 +62,7 @@ author:
   name   : "studyhard01"
   home   : "/blog/"
   avatar : "https://avatars.githubusercontent.com/u/63354406?v=4"
-  bio    : "공부 기록과 버그 수정 노트"
+  bio    : "논문과 디버그 기록"
   links:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
