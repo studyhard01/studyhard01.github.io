@@ -3,7 +3,6 @@ title: "글 상세 페이지에서만 이미지가 404로 뜰 때"
 categories: ["버그 수정"]
 tags: [HTML, GitHub Pages, 디버깅]
 excerpt: "같은 이미지가 목록에서는 보이고 본문에서는 깨진다면, 브라우저가 요청한 주소를 먼저 확인합니다."
-image: /blog/assets/folder.svg
 ---
 
 ## 증상 재현하기

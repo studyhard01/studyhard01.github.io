@@ -1,36 +1,7 @@
 ---
-layout: default
-classes: home
+# You don't need to edit this file, it's empty on purpose.
+# Edit theme's home layout instead if you wanna make some changes
+# See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
+layout: home
+author_profile: true
 ---
-<main id="main">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>개발 노트<span aria-hidden="true">_</span></h1>
-        <p>{{ site.description }}</p>
-      </div>
-      <img src="/blog/assets/desk.svg" alt="" width="444" height="258">
-    </div>
-  </section>
-
-  <div class="wrap">
-    <div class="toolbar">
-      <nav aria-label="글 분류" class="filters">
-        <a href="#all" aria-current="true">전체 글 <span>{{ site.posts.size }}</span></a>
-        <a href="#study">{% include icon.html name="book" %}공부 기록</a>
-        <a href="#fix">{% include icon.html name="bug" %}버그 수정</a>
-      </nav>
-      <label class="sort">
-        <select aria-label="정렬 기준">
-          <option value="newest">최신순</option>
-          <option value="oldest">오래된순</option>
-        </select>
-        {% include icon.html name="chevron" %}
-      </label>
-    </div>
-    <div id="entries">
-      {% include documents-collection.html entries=site.posts %}
-    </div>
-    <p id="empty" hidden>아직 이 분류에 글이 없습니다.</p>
-  </div>
-</main>

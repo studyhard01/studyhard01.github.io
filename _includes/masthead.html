@@ -1,26 +1,40 @@
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="/blog/"><img src="/blog/assets/terminal.svg" width="32" height="32" alt="">studyhard01<span>.log</span></a>
-    <nav id="site-nav" aria-label="주 메뉴">
-      <a href="/blog/">홈</a>
-      <a href="/blog/tags/">태그</a>
-      <a href="/blog/archive/">아카이브</a>
-    </nav>
-    <div class="tools">
-      <button type="button" id="search" aria-label="글 검색" aria-haspopup="dialog">{% include icon.html name="search" %}</button>
-      <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub 프로필">{% include icon.html name="github" %}</a>
-      <button type="button" id="theme" aria-label="다크 모드" aria-pressed="false">
-        {% include icon.html name="moon" %}{% include icon.html name="sun" %}
-      </button>
+{% assign locale = include.locale | default: site.locale %}
+{% capture logo_path %}{{ site.logo }}{% endcapture %}
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        {% unless logo_path == empty %}
+          <a class="site-logo" href="{{ '/blog/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
+        {% endunless %}
+        <a class="site-title" href="{{ '/blog/' | relative_url }}">
+          {{ site.masthead_title | default: site.title | escape_once | strip }}
+          {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle | escape_once | strip }}</span>{% endif %}
+        </a>
+        <ul class="visible-links">
+          {%- for link in site.data.navigation.main -%}
+            <li class="masthead__menu-item">
+              <a
+                href="{{ link.url | relative_url }}"
+                {% if link.description %} title="{{ link.description }}"{% endif %}
+                {% if link.target %} target="{{ link.target }}"{% endif %}
+              >{{ link.title }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% if site.search == true %}
+        <button class="search__toggle" type="button">
+          <span class="visually-hidden">{{ site.data.ui-text[locale].search_label | default: "Toggle search" }}</span>
+          <i class="fas fa-search"></i>
+        </button>
+        {% endif %}
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">{{ site.data.ui-text[locale].menu_label | default: "Toggle menu" }}</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
     </div>
   </div>
-</header>
-<dialog id="finder" aria-label="글 검색">
-  <form method="dialog">
-    {% include icon.html name="search" %}
-    <input type="search" aria-label="검색어" placeholder="제목, 태그, 본문 검색" autofocus>
-    <button aria-label="닫기" value="cancel">{% include icon.html name="close" %}</button>
-  </form>
-  <p role="status"></p>
-  <div id="results"></div>
-</dialog>
+</div>

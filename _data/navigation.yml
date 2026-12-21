@@ -1,0 +1,9 @@
+main:
+  - title: "연도별 글"
+    url: /blog/archive/
+  - title: "카테고리"
+    url: /blog/categories/
+  - title: "태그"
+    url: /blog/tags/
+  - title: "소개"
+    url: /blog/about/

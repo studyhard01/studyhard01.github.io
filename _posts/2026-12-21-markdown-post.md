@@ -3,7 +3,6 @@ title: "GitHub Pages에 마크다운으로 글 올리기"
 categories: ["공부 기록"]
 tags: [GitHub Pages, Jekyll, Markdown]
 excerpt: "글 한 편을 예로 들어 파일 이름부터 카테고리, 태그, 발행 주소까지 살펴봅니다."
-image: /blog/assets/note.svg
 ---
 
 이 블로그의 글 한 편은 `_posts` 폴더 안의 마크다운 파일 하나입니다. 파일을 커밋하면 GitHub Pages가 Jekyll로 본문을 HTML로 바꾸고 글 목록과 태그 페이지를 다시 만듭니다.
