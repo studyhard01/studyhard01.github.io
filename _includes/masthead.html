@@ -1,0 +1,26 @@
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/blog/"><img src="/blog/assets/terminal.svg" width="32" height="32" alt="">studyhard01<span>.log</span></a>
+    <nav id="site-nav" aria-label="주 메뉴">
+      <a href="/blog/">홈</a>
+      <a href="/blog/tags/">태그</a>
+      <a href="/blog/archive/">아카이브</a>
+    </nav>
+    <div class="tools">
+      <button type="button" id="search" aria-label="글 검색" aria-haspopup="dialog">{% include icon.html name="search" %}</button>
+      <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub 프로필">{% include icon.html name="github" %}</a>
+      <button type="button" id="theme" aria-label="다크 모드" aria-pressed="false">
+        {% include icon.html name="moon" %}{% include icon.html name="sun" %}
+      </button>
+    </div>
+  </div>
+</header>
+<dialog id="finder" aria-label="글 검색">
+  <form method="dialog">
+    {% include icon.html name="search" %}
+    <input type="search" aria-label="검색어" placeholder="제목, 태그, 본문 검색" autofocus>
+    <button aria-label="닫기" value="cancel">{% include icon.html name="close" %}</button>
+  </form>
+  <p role="status"></p>
+  <div id="results"></div>
+</dialog>

@@ -1,0 +1,9 @@
+{% assign entry = post | default: page %}
+<div class="meta">
+  {% if entry.categories contains '버그 수정' %}
+    <a class="badge fix" href="/blog/#fix">{% include icon.html name="bug" %}버그 수정</a>
+  {% elsif entry.categories contains '공부 기록' %}
+    <a class="badge study" href="/blog/#study">{% include icon.html name="book" %}공부 기록</a>
+  {% endif %}
+  <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: site.date_format }}</time>
+</div>

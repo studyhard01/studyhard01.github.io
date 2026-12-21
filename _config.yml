@@ -1,0 +1,38 @@
+# Only files with front matter are blog pages. Keep the service HTML and CSS static.
+remote_theme: mmistakes/minimal-mistakes@4.28.1
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+  - jekyll-octicons
+
+url: https://studyhard01.github.io
+baseurl: ""
+repository: studyhard01/studyhard01.github.io
+locale: ko-KR
+lang: ko
+timezone: Asia/Seoul
+title: studyhard01.log
+description: 공부한 내용과 버그를 해결한 과정을 기록합니다.
+author:
+  name: studyhard01
+  github: studyhard01
+permalink: /blog/posts/:title/
+date_format: "%Y.%m.%d"
+future: false
+tag_archive:
+  type: liquid
+  path: /blog/tags/
+defaults:
+  - scope:
+      type: posts
+      path: ""
+    values:
+      layout: single
+
+exclude:
+  - README.md
+  - LICENSE*
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
